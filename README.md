@@ -27,6 +27,11 @@ java -jar morphe-desktop-*-all.jar patch \
 ## Apps
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/TylerPauley/patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**4 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Paprika 4**](PATCHES.md#paprika-4-comhindsightlabspaprikaandroidv3) | 4 | `4.0.19` | [`com.hindsightlabs.paprika.android.v3`](https://play.google.com/store/apps/details?id=com.hindsightlabs.paprika.android.v3) |
 <!-- PATCHES_END -->
 
 | App | Package | Suggested version | File |
