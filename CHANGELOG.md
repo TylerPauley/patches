@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/TylerPauley/patches/compare/v1.0.0...v1.0.1) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* keep the XALZ descriptor index when rebuilding the assembly store ([26307f6](https://github.com/TylerPauley/patches/commit/26307f6be1a5b81ce9893960e3e0f4f26e562018))
+
 ## 1.0.0 (2026-12-13)
 
 ### ✨ New Features
