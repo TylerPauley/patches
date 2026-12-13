@@ -24,6 +24,15 @@ internal object AssemblyStore {
 
     private class Entry(
         val mappingIndex: Int,
+        /**
+         * Index of this assembly in the runtime's compressed-assembly descriptor table
+         * (`compressed_assembly_descriptors` in `libxamarin-app.so`). The XALZ header
+         * carries it and the loader compares the declared uncompressed size against the
+         * size recorded there at build time, so it has to survive a rebuild unchanged.
+         * It is not the store's descriptor index: entry 0 has 119, Paprika.Android.dll
+         * has 118.
+         */
+        val xalzIndex: Int,
         val dataOffset: Int,
         val dataSize: Int,
         val name: String,
@@ -90,7 +99,14 @@ internal object AssemblyStore {
             val mappingIndex = Bytes.u32(store, descriptor)
             val dataOffset = Bytes.u32(store, descriptor + 4)
             val dataSize = Bytes.u32(store, descriptor + 8)
-            entries += Entry(mappingIndex, dataOffset, dataSize, names[index], null, false)
+            // Keep the XALZ header's own descriptor index; see Entry.xalzIndex.
+            val xalzIndex = if (dataSize >= XALZ_HEADER) {
+                val start = payloadOffset + dataOffset
+                if (Bytes.u32(store, start) == XALZ_MAGIC) Bytes.u32(store, start + 4) else mappingIndex
+            } else {
+                mappingIndex
+            }
+            entries += Entry(mappingIndex, xalzIndex, dataOffset, dataSize, names[index], null, false)
         }
 
         val manifest = store.copyOfRange(manifestOffset, cursor)
@@ -127,7 +143,7 @@ internal object AssemblyStore {
                 continue
             }
             val blob = if (entry.modified) {
-                encodeEntry(checkedNotNull(entry.content), entry.mappingIndex)
+                encodeEntry(checkedNotNull(entry.content), entry.xalzIndex)
             } else {
                 store.copyOfRange(payloadOffset + entry.dataOffset, payloadOffset + entry.dataOffset + entry.dataSize)
             }
