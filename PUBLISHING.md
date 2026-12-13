@@ -127,6 +127,12 @@ What the workflow does:
 5. tags `v<version>`, publishes the release with the `.mpp` attached, commits the version
    bumps back to `main`, and back-merges `main` into `dev`
 
+Push `main` first and let its run finish before pushing `dev`. Both branches release from the
+same commit, and whichever run starts first tags it: if `dev` wins, semantic-release publishes
+`v1.0.0-dev.1` and the `main` run then sees no unreleased commits and skips the stable
+release. After the first release the back-merge keeps the branches in step, so this only
+matters once.
+
 Check the result:
 
 - the release page lists `patches-1.0.0.mpp`
