@@ -1,150 +1,107 @@
-# 👋🧩 Morphe Patches template
+# Tyler Patches
 
-Template repository for Morphe Patches.
+Morphe patches for the apps I use, kept in one repository. One release feeds every app, so a
+new app is a new package here, not a new repository.
 
-## ❓ About
+## Add to Morphe
 
-Patches for apps I like.
+In **Morphe** (Manager on Android, or Desktop), open **Sources** and add:
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+```
+https://github.com/TylerPauley/patches
+```
 
-### How to use these patches
+Then pick the app, let Morphe suggest the version listed below, download that exact original
+file yourself (APKMirror or UpToDown), and patch. Uninstall the store version first: the
+patched build is signed with a different key.
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+CLI equivalent:
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
-</a>
+```bash
+java -jar morphe-desktop-*-all.jar patch \
+  --patches https://github.com/TylerPauley/patches \
+  --out app-patched.apk \
+  app-original.apkm
+```
 
-## 🩹 Patches list
+## Apps
 
 <!-- PATCHES_START -->
-
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-     
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
-
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END 
-     comment blocks entirely. -->
-
-#### A list of your patches will automatically be shown here after your first patches release is created.
-
-&nbsp;
-
-## 🚀 Getting development started
-
-To start using this template, follow these steps:
-
-1. [Setup](https://github.com/MorpheApp/morphe-documentation/blob/main/docs/morphe-development/README.md) your development environment.
-2. [Create a new repository using this template](https://github.com/new?template_name=morphe-patches-template&template_owner=MorpheApp). Select create a new repository, and **enable 'Include all branches'** 
-3. Enable "Allow GitHub Actions to create and approve pull requests" in your repo Settings > Actions > General > Workflow permissions
-4. Update the [build.gradle.kts](patches/build.gradle.kts) file (Specifically, the 
-   [group of the project](patches/build.gradle.kts#L1), and the [About](patches/build.gradle.kts#L6-L11))
-5. Update the [README.md](README.md) file to be specific of your repo, and update the links in the [issue templates](.github/ISSUE_TEMPLATE).
-6. Choose a name for your patches project. Keep in mind you must use a name that does not 
-   imply authorship by the Morphe open source project. If unsure, then simply name these
-   patches after yourself ("UserXYZ Morphe patches"). See the [NOTICE](NOTICE) for details. 
-7. (Optional): Add `patches-bundle.png` to the project if you want a custom icon to show in
-   Morphe Manager instead of your GitHub profile avatar.
-8. (Optional): Set `INCLUDE_APP_ICONS = True` in [generate_patches_readme.py](.github/scripts/generate_patches_readme.py) to show app icons in the generated patches list.
-9. (Optional): Sign your releases, so Morphe Manager refuses a release that was changed or swapped after you published it:
-   1. Run `./gradlew generateSigningKey`. It creates `morphe-signing.pub` and `morphe-signing.key`.
-   2. Commit `morphe-signing.pub`. Never commit `morphe-signing.key`, it is already ignored by git.
-   3. Add the content of `morphe-signing.key` as the `MORPHE_SIGNING_KEY` secret in your repo
-      Settings > Secrets and variables > Actions, then keep a backup of it somewhere safe and delete the file.
-
-   Every release is signed from then on. If you lose the key or it leaks, create a new one the same way;
-   users then have to confirm the new key in Morphe Manager before they get your next release.
-
-10. Set up [AI issue triage](#-ai-issue-triage), or turn it off.
-
-🎉 You are now ready to start creating patches!
-
-## 🧑‍💻 Dev usage
-
-To develop and release your Patches using this template:
-
-- **Make all changes to the `dev` branch.**
-- For local development work build your patches using the gradle task `./gradlew buildAndroid` to generate the mpp file found in `patches/build/libs/patches-*.mpp`. Apply your patches locally using Morphe Desktop tool like any other patch bundle.
-- Always use [Semantic commit](https://kapeli.com/cheat_sheets/Semantic_Commits.docset/Contents/Resources/Documents/index) messages for commits. To keep it simple use only 3 commit message types: 
-  - `feat: Added a new feature`
-  - `fix: Some problem now fixed`
-  - `chore: Random change you do not want in the user facing changelog`
-- Commits of `fix:` and `feat:` will automatically generate new pre-releases and `chore:` will not create a new release.
-- Users can apply your dev branch releases by enabling `pre-release` in Morphe Manager patch sources.
-- When your dev branch is ready, and you want a stable release, merge dev branch to main (do not squash, and only merge).
-- **Always use semantic release (release.yml)**. Do not manually upload or create releases by hand
-  because many files must be updated and release.yml handles everything.
-
-## 🤓 Tips
-- See the [patcher documentation](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/1_patcher_intro.md) for more examples of creating patches and fingerprints.
-- Do not use AI to create new release scripts. The `release.yml` here already handles everything.
-  If you need something custom with your releases then modify the existing `release.yml`
-  and `.releaserc` instead of writing everything new from scratch.
-- Do not manually edit or manually commit any generated files such as: `patches-list.json`,
-  `patches-bundle.json`, `PATCHES.md`, `CHANGELOG.md`.  These files will be automatically updated by `release.yml`.
-- Do not force push any semantic release commits as that will break all future releases.
-  If you need to fix a broken release, it's always easiest to create a new release instead of 
-  fixing an existing release.
-
-
-## 🤖 AI issue triage
-
-The [Issue triage](.github/workflows/issue_triage.yml) GitHub Action uses a free [OpenRouter](https://openrouter.ai)
-AI model to help with new issues:
-
-- It rewrites titles that do not match the issue text, as `bug:`, `feat:` or `question:`.
-- It closes issues without enough information to act on, and asks the author for the missing details.
-  When the author then edits the issue or replies, it is checked again, and reopened if there is enough
-  information. This happens at most 2 times (`MAX_RECHECKS` in [triage.js](.github/scripts/issue-triage/triage.js)).
-  Issues with logs, screenshots or other attachments are never closed.
-
-### Setup
-
-1. Create an [OpenRouter](https://openrouter.ai) account, then create an [API key](https://openrouter.ai/settings/keys).
-2. In your repo, open Settings > Secrets and variables > Actions, and add the key as a **secret** named `OPENROUTER_API_KEY`.
-3. Check that issues are enabled in Settings > General > Features.
-
-Without the key, no issue is changed and each run only logs a warning. If you do not want AI triage, turn the
-action off in the Actions tab > Issue triage > "..." menu > Disable workflow.
-
-### Options
-
-All are optional repository **variables** (Settings > Secrets and variables > Actions > Variables):
-
-| Variable | Description |
-|---|---|
-| `OPENROUTER_MODEL` | The [model](https://openrouter.ai/models?q=free) to use. To add fallbacks, separate multiple models with commas. The default models are listed in `DEFAULT_MODELS` of [triage.js](.github/scripts/issue-triage/triage.js). |
-| `ISSUE_TRIAGE_MODE` | Set to `dry-run` to only show the planned changes in the summary of each run. The AI is still used. |
-| `ISSUE_TRIAGE_INCLUDE_MAINTAINERS` | Set to `true` to also triage issues of the repo owner, members and collaborators, which are skipped by default. Useful for testing. |
-
-To triage an issue again, such as after a failed run, use Actions > Issue triage > Run workflow.
-
-### Limits and privacy
-
-- OpenRouter [limits free models](https://openrouter.ai/docs/api/reference/limits) to 20 requests per minute and
-  50 per day, or 1000 per day after buying at least $10 of credits. An issue normally uses one request,
-  plus one for each time it is checked again. Failed requests are retried with the fallback models.
-- Free models come and go. If runs start to fail, set `OPENROUTER_MODEL` to another model.
-- The text of issues is sent to OpenRouter and to the provider of the model, which may log it or use it
-  for training. Your OpenRouter [privacy settings](https://openrouter.ai/settings/privacy) must allow the
-  providers of the free models.
-
-
-<!-- The patches end tag is intentionally placed here so the first release will clean up 
-     this readme of all developer instructions above. -->
 <!-- PATCHES_END -->
 
-### 🛠️ Building locally
+| App | Package | Suggested version | File |
+| --- | --- | --- | --- |
+| Paprika 4 | `com.hindsightlabs.paprika.android.v3` | 4.0.19 (89) | APKM |
 
-- Run `./gradlew buildAndroid`
-- The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
-- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
-  like any other patch bundle.
+## Paprika 4
 
-See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
+| Patch | Default | What it does |
+| --- | --- | --- |
+| Unlock premium | yes | `BasePurchaseManager.get_Mode` returns `PurchaseMode.Premium` (2), which every entitlement check reads: paywalls, cookbooks, pantry locations, advanced search, duplicate finder, recipe limit, cloud sync, barcode/OCR scanning, nutrition, calendar feeds, messaging UI. |
+| Remove tracking | yes | Neutralizes `Sentry.SentrySdk.Init` (crash/ANR/session reporting), `Analytics.SubmitStatisticsAsync` (install UID + sync e-mail + version upload) and the billing experiment channel (`Experiments.Flush`, `Experiments.get_CountsOffers`). |
+| Remove promo and review prompts | yes | Skips `SalePrompt.ShowIfDue` (full-screen sale sheet on resume) and makes `PurchaseManager.ShouldShowReviewPrompt` return false. |
+| Show hidden debug menu | yes | Flips the final `ldc.i4.0` in `SettingsFragment.OnCreatePreferences` so the hidden **Debug** settings entry stays visible. |
 
-## 📜 License
+### Why these are IL patches and not smali patches
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Paprika 4 is a .NET for Android app. The base APK is runtime glue (`crc64…` Java classes,
+`libmonodroid.so`, `libmonosgen-2.0.so`); all of the application logic is managed IL inside
+`lib/<abi>/libassembly-store.so`, and the four ABI splits also ship `libaot-*.dll.so` native
+images compiled from that IL.
+
+An AOT image wins over the IL at run time, so patching the IL alone would do nothing on the
+paths that were AOT compiled. Each patch therefore:
+
+1. Unpacks the `XABA` assembly store inside `lib/<abi>/libassembly-store.so`
+   (header → hash index → descriptors → name manifest → `XALZ` payloads).
+2. Locates the target type and method through the ECMA-335 metadata (TypeDef/MethodDef) by
+   **name and namespace**, not by offset.
+3. Rewrites the method body (tiny header) or a single IL opcode in the existing body.
+4. Repacks the edited assembly with an LZ4 block encoder, verifies the round trip, rebuilds
+   the store with corrected descriptor offsets, and grows the ELF `payload` section
+   (moving the section header table with it).
+5. Deletes `lib/<abi>/libaot-<assembly>.dll.so` for every assembly it edited, so Mono JIT
+   compiles the patched IL. `libarc.bin.so` reports
+   `RuntimeFeature.IsDynamicCodeSupported = true`, so the runtime supports running without
+   the AOT image.
+
+Nothing is anchored on obfuscated names because nothing in the managed layer is obfuscated:
+the assembly keeps its real type, method and field names.
+
+### Limits
+
+- Family sharing by account, cross-account direct messaging and anything else the server
+  authorizes from the account's own subscription stay server-side; the client patch cannot
+  grant them.
+- The patches are pinned to 4.0.19. A new version needs a compatibility bump and a check that
+  the four anchors still exist (the patch fails loudly if an anchor is gone).
+- Play Store updates cannot be applied over a locally signed build.
+
+## Build
+
+JDK 21 is required (the Gradle build also uses it for D8).
+
+```bash
+./gradlew buildAndroid
+```
+
+The bundle lands in `patches/build/libs/patches-<version>.mpp` and carries every app declared
+in this repo.
+
+## Adding another app
+
+1. Create `patches/src/main/kotlin/app/<app>/patches/`.
+2. Add a `shared/Constants.kt` with a `Compatibility` for that package (name, package name,
+   `ApkFileType`, icon colour, `AppTarget(version = "…")`).
+3. Declare one or more patches with `patch(name = …, description = …) { compatibleWith(…) … }`.
+4. `./gradlew buildAndroid`, install the `.mpp` with Morphe Desktop, verify on a device.
+5. Commit with a `feat:` message. The release workflow publishes a new bundle version and
+   regenerates `patches-list.json`, `PATCHES.md` and the README table.
+
+Each app keeps its own package, so patches from different apps never collide and a broken app
+can be disabled in Morphe without touching the rest.
+
+## Releasing
+
+See [PUBLISHING.md](PUBLISHING.md): the GitHub setup, the Ed25519 signing key, and how a push
+to `main` turns this repo into a patch source.
